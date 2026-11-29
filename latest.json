@@ -1,0 +1,11 @@
+{
+  "version": "0.1.3",
+  "notes": "Update 0.1.3",
+  "pub_date": "2026-11-29T00:00:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTR2ZwMVM2Wld0dnFSbGlnelIwRWUvQTMzZmJvT0xDd0QyNjdCUUQ0UzRTUUxxS0xrRC9OMkQzQlpGVnFXeEtva0RJQXVGeEVqU1lmSm5VcXluMGdySno1K3JqbWc0L1FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTI5MDUxCWZpbGU6QXVyYSBNRF8wLjEuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjMKQ0Rwc3Yrb21UZ0g1a2E1cmtuMGczY1A2OUwrekNFWFhiem1hTTM1SmIxUGVlOEZ3dW5xak0zeHArSHFTSUxZY0pyQ2xzMndMYk5hZXdERXRkKzBlQlE9PQo=",
+      "url": "https://github.com/cristian-gomez13/aura-md/releases/download/v0.1.3/Aura%20MD_0.1.3_x64-setup.exe"
+    }
+  }
+}
