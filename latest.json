@@ -1,0 +1,11 @@
+﻿{
+    "platforms":  {
+                      "windows-x86_64":  {
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTR2ZwMVM2Wld0dnRzM0kweW5SM2dBZ2pVWENIMkR6aDB6YkQvd1lWWnhBN2RoTnhTZzdGSDZZRHhMaGRwQTh0SXpMU2xMODdyQjFXUzhNK0JLVnVXNlVueU9UQTJGWEFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTI3NTI2CWZpbGU6QXVyYSBNRF8wLjEuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjEKRnFseFY3NHFXelhvNDhmWkQ1clJhb2dnWGhySWFSa1QyK0F6UnJkS05CT29tNjYwQUk1c21HWkxtaDRrajJ3bWoxTXlVdWZUbHVwNHhtZFNROVJkRHc9PQo=",
+                                             "url":  "https://github.com/cristian-gomez13/aura-md/releases/download/v0.1.1/Aura%20MD_0.1.1_x64-setup.exe"
+                                         }
+                  },
+    "pub_date":  "2026-11-28T23:45:31Z",
+    "version":  "0.1.1",
+    "notes":  "Update 0.1.1"
+}
