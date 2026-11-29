@@ -835,17 +835,7 @@ fn main() {
     </div>
     <header class="aura-header">
       <div class="brand">
-        <svg class="logo-mark" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
-          <defs>
-            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#7c3aed"/>
-              <stop offset="100%" stop-color="#06b6d4"/>
-            </linearGradient>
-          </defs>
-          <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#lg)"/>
-          <path d="M20 46 L32 18 L44 46" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="25" y1="34" x2="39" y2="34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-        </svg>
+        <img class="logo-mark" src="/logo.svg" alt="" width="24" height="24" />
         <span class="app-title">Aura MD</span>
       </div>
 
@@ -1096,17 +1086,9 @@ fn main() {
   }
 
   .logo-mark {
-    background: var(--aura-accent);
-    color: var(--aura-accent-fg);
-    font-weight: 800;
-    font-size: 0.78rem;
-    width: 20px;
-    height: 20px;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
+    width: 24px;
+    height: 24px;
+    display: block;
   }
 
   .app-title {

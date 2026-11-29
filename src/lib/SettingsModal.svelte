@@ -417,7 +417,7 @@
           {:else if activeTab === 'about'}
             <div class="tab-pane about-pane">
               <div class="about-hero">
-                <span class="logo-mark">A</span>
+                <img class="logo-mark" src="/logo.svg" alt="" width="32" height="32" />
                 <div class="hero-text">
                   <h3>Aura MD</h3>
                   <span class="version">Version 0.1.0 • Desktop Edition</span>
@@ -810,14 +810,7 @@
   .about-hero .logo-mark {
     width: 32px;
     height: 32px;
-    font-size: 1.1rem;
-    font-weight: 800;
-    background: var(--aura-accent);
-    color: var(--aura-accent-fg);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
   }
 
   .about-hero h3 {
