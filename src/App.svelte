@@ -828,9 +828,15 @@ fn main() {
   {#if !zenMode}
     <div class="aura-titlebar" data-tauri-drag-region>
       <div class="titlebar-controls">
-        <button type="button" class="win-btn" onclick={winMinimize} aria-label="Minimize">─</button>
-        <button type="button" class="win-btn" onclick={winToggleMax} aria-label="Maximize">□</button>
-        <button type="button" class="win-btn win-close" onclick={winClose} aria-label="Close">×</button>
+        <button type="button" class="win-btn" onclick={winMinimize} aria-label="Minimize">
+          <img src="/win-minimize.svg" alt="" />
+        </button>
+        <button type="button" class="win-btn" onclick={winToggleMax} aria-label="Maximize">
+          <img src="/win-maximize.svg" alt="" />
+        </button>
+        <button type="button" class="win-btn win-close" onclick={winClose} aria-label="Close">
+          <img src="/win-close.svg" alt="" />
+        </button>
       </div>
     </div>
     <header class="aura-header">
@@ -1059,14 +1065,15 @@ fn main() {
   .titlebar-controls { display: flex; -webkit-app-region: no-drag; align-items: stretch; height: 100%; }
   .win-btn {
     width: 46px; height: 28px; border: none; border-radius: 0;
-    background: transparent; cursor: pointer; padding: 0; font-size: 12px;
-    color: var(--aura-fg, #cdd6f4);
-    transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    background: transparent; cursor: pointer; padding: 0;
+    transition: background 0.18s ease, transform 0.12s ease;
     display: flex; align-items: center; justify-content: center;
   }
+  .win-btn img { width: 14px; height: 14px; display: block; pointer-events: none; }
   .win-btn:active { transform: scale(0.92); }
   .win-btn:hover { background: rgba(255,255,255,0.08); }
-  .win-close:hover { background: #e81123; color: #fff; }
+  .win-close:hover { background: #e81123; }
+  .win-close:hover img { filter: brightness(1.8) saturate(0.4); }
   .aura-header {
     height: 42px;
     background: var(--aura-surface);

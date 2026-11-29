@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+  <defs>
+    <linearGradient id="aura-win-max" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDECEE"/>
+      <stop offset="30%" stop-color="#BFECC2"/>
+      <stop offset="58%" stop-color="#245FAB"/>
+      <stop offset="100%" stop-color="#A85F2B"/>
+    </linearGradient>
+  </defs>
+  <rect x="11.2" y="11.2" width="9.6" height="9.6" rx="1.4" fill="none" stroke="url(#aura-win-max)" stroke-width="1.6"/>
+</svg>
