@@ -32,3 +32,6 @@ src-tauri/target/
 *.appimage
 *.deb
 *.rpm
+
+# Logs
+logs.txt
