@@ -13,10 +13,9 @@ import { check } from '@tauri-apps/plugin-updater';
   import ExtensionsModal from './lib/ExtensionsModal.svelte';
   import Toast from './lib/Toast.svelte';
 
-  const appWindow = typeof window !== 'undefined' ? getCurrentWindow() : null;
-  async function winMinimize() { await appWindow?.minimize(); }
-  async function winToggleMax() { await appWindow?.toggleMaximize(); }
-  async function winClose() { await appWindow?.close(); }
+  async function winMinimize() { await getCurrentWindow().minimize(); }
+  async function winToggleMax() { await getCurrentWindow().toggleMaximize(); }
+  async function winClose() { await getCurrentWindow().close(); }
 
   import type {
     ThemeId,
@@ -829,14 +828,24 @@ fn main() {
   {#if !zenMode}
     <div class="aura-titlebar" data-tauri-drag-region>
       <div class="titlebar-controls">
-        <button type="button" class="win-btn" onclick={winMinimize} aria-label="Minimize">—</button>
-        <button type="button" class="win-btn" onclick={winToggleMax} aria-label="Maximize">□</button>
-        <button type="button" class="win-btn win-close" onclick={winClose} aria-label="Close">×</button>
+        <button type="button" class="win-btn" onclick={winMinimize} aria-label="Minimize"></button>
+        <button type="button" class="win-btn" onclick={winToggleMax} aria-label="Maximize"></button>
+        <button type="button" class="win-btn win-close" onclick={winClose} aria-label="Close"></button>
       </div>
     </div>
     <header class="aura-header">
       <div class="brand">
-        <span class="logo-mark">A</span>
+        <svg class="logo-mark" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#lg)"/>
+          <path d="M20 46 L32 18 L44 46" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="25" y1="34" x2="39" y2="34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
         <span class="app-title">Aura MD</span>
       </div>
 
@@ -1049,20 +1058,23 @@ fn main() {
   }
 
   .aura-titlebar {
-    height: 32px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     background: var(--aura-bg, #1e1e2e);
     -webkit-app-region: drag;
+    padding-right: 8px;
   }
-  .titlebar-controls { display: flex; -webkit-app-region: no-drag; }
+  .titlebar-controls { display: flex; gap: 6px; -webkit-app-region: no-drag; align-items: center; }
   .win-btn {
-    width: 44px; height: 32px; border: none; background: transparent;
-    color: var(--aura-fg, #cdd6f4); cursor: pointer; font-size: 14px;
+    width: 12px; height: 12px; border: none; border-radius: 50%;
+    background: #5a5a6a; cursor: pointer; padding: 0; font-size: 0;
+    transition: background 0.15s;
   }
-  .win-btn:hover { background: rgba(255,255,255,0.08); }
-  .win-close:hover { background: #e81123; color: #fff; }
+  .win-btn:hover { background: #8a8a9a; }
+  .win-close { background: #e81123; }
+  .win-close:hover { background: #ff4d5e; }
   .aura-header {
     height: 42px;
     background: var(--aura-surface);
