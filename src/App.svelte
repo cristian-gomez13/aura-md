@@ -1059,9 +1059,11 @@ fn main() {
   .win-btn {
     width: 46px; height: 28px; border: none; border-radius: 0;
     background: transparent; cursor: pointer; padding: 0; font-size: 12px;
-    color: var(--aura-fg, #cdd6f4); transition: background 0.15s;
+    color: var(--aura-fg, #cdd6f4);
+    transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
     display: flex; align-items: center; justify-content: center;
   }
+  .win-btn:active { transform: scale(0.92); }
   .win-btn:hover { background: rgba(255,255,255,0.08); }
   .win-close:hover { background: #e81123; color: #fff; }
   .aura-header {
