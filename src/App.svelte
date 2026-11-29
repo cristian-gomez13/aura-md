@@ -826,19 +826,6 @@ fn main() {
 
 <div class="aura-app" class:is-zen={zenMode}>
   {#if !zenMode}
-    <div class="aura-titlebar" data-tauri-drag-region>
-      <div class="titlebar-controls">
-        <button type="button" class="win-btn" onclick={winMinimize} aria-label="Minimize">
-          <img src="/win-minimize.svg" alt="" />
-        </button>
-        <button type="button" class="win-btn" onclick={winToggleMax} aria-label="Maximize">
-          <img src="/win-maximize.svg" alt="" />
-        </button>
-        <button type="button" class="win-btn win-close" onclick={winClose} aria-label="Close">
-          <img src="/win-close.svg" alt="" />
-        </button>
-      </div>
-    </div>
     <header class="aura-header">
       <div class="brand">
         <img class="logo-mark" src="/logo.svg" alt="" width="24" height="24" />
