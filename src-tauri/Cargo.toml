@@ -1,0 +1,25 @@
+[package]
+name = "aura-md"
+version = "0.1.0"
+description = "Aura MD - The Crème de la Crème of Markdown Editors"
+edition = "2021"
+
+[lib]
+name = "aura_md_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pulldown-cmark = { version = "0.12", default-features = false, features = ["html"] }
+rfd = "0.15"
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+printpdf = "0.7"
+tokio = { version = "1", features = ["rt", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
