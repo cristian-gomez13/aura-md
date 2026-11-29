@@ -44,7 +44,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEJFQUQ5NUU5NTI5RDdFODYKUldTR2ZwMVM2Wld0dmtsSE1tcFdjaHZXS2V5Z0twUlFLNGlDTnZVNDkyUjVLUjR3RHJZRVBYNk0K",
       "endpoints": [
-        "https://raw.githubusercontent.com/cristian-gomez13/aura-md/main/latest.json"
+        "https://aura-md-updater.vercel.app/latest.json"
       ]
     }
   }
