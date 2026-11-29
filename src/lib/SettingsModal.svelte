@@ -420,7 +420,7 @@
                 <img class="logo-mark" src="/logo.svg" alt="" width="32" height="32" />
                 <div class="hero-text">
                   <h3>Aura MD</h3>
-                  <span class="version">Version 0.1.1 • Desktop Edition</span>
+                  <span class="version">Version 0.1.2 • Desktop Edition</span>
                 </div>
               </div>
 
