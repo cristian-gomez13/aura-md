@@ -2,6 +2,7 @@
   import Icons from './Icons.svelte';
   import type { ThemeId, UserSettings, EditorViewMode } from './types';
   import { THEMES, THEME_LIST } from './themes';
+  import { check } from '@tauri-apps/plugin-updater';
 
   interface Props {
     open: boolean;
@@ -457,6 +458,16 @@
                   <li><strong>0.1.1</strong> — Auto-updater scaffolding; maximized startup.</li>
                   <li><strong>0.1.0</strong> — Initial release.</li>
                 </ul>
+              </div>
+
+              <div class="update-check">
+                <button type="button" class="btn primary" onclick={async () => {
+                  try {
+                    const u = await check();
+                    alert(u ? `Update ${u.version} available` : 'No update available');
+                    if (u) { await u.downloadAndInstall(); const { relaunch } = await import('@tauri-apps/plugin-process'); await relaunch(); }
+                  } catch (e) { alert(`Update check failed: ${e}`); }
+                }}>Check for updates</button>
               </div>
             </div>
           {/if}
