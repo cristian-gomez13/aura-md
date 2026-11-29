@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Tauri / Rust build artifacts
+target/
+src-tauri/target/
+*.exe
+*.msi
+*.dmg
+*.appimage
+*.deb
+*.rpm
