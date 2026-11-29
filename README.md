@@ -16,7 +16,7 @@ A minimalist Markdown editor built with Tauri v2, Svelte 5, and TypeScript.
 ## Development
 
 ```powershell
-cd C:\Users\cris\OpenBot\Shared\aura-md
+cd aura-md
 npm.cmd run tauri dev
 ```
 
