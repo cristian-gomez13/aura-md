@@ -420,7 +420,7 @@
                 <img class="logo-mark" src="/logo.svg" alt="" width="32" height="32" />
                 <div class="hero-text">
                   <h3>Aura MD</h3>
-                  <span class="version">Version 0.1.3 • Desktop Edition</span>
+                  <span class="version">Version 0.1.4 • Desktop Edition</span>
                 </div>
               </div>
 
@@ -450,7 +450,7 @@
               <div class="changelog">
                 <h4>Version History</h4>
                 <ul>
-                  <li><strong>0.1.3</strong> — Smoother window controls; visible update errors.</li>
+                  <li><strong>0.1.4</strong> — Smoother window controls; visible update errors.</li>
                   <li><strong>0.1.2</strong> — Fixed About version label; window controls permission.</li>
                   <li><strong>0.1.1</strong> — Auto-updater scaffolding; maximized startup.</li>
                   <li><strong>0.1.0</strong> — Initial release.</li>
