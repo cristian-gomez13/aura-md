@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { getCurrentWindow } from '@tauri-apps/api/window';
   import Icons from './lib/Icons.svelte';
   import Sidebar from './lib/Sidebar.svelte';
   import StatusBar from './lib/StatusBar.svelte';
@@ -10,6 +11,11 @@
   import SettingsModal from './lib/SettingsModal.svelte';
   import ExtensionsModal from './lib/ExtensionsModal.svelte';
   import Toast from './lib/Toast.svelte';
+
+  const appWindow = typeof window !== 'undefined' ? getCurrentWindow() : null;
+  async function winMinimize() { await appWindow?.minimize(); }
+  async function winToggleMax() { await appWindow?.toggleMaximize(); }
+  async function winClose() { await appWindow?.close(); }
 
   import type {
     ThemeId,
@@ -804,6 +810,13 @@ fn main() {
 
 <div class="aura-app" class:is-zen={zenMode}>
   {#if !zenMode}
+    <div class="aura-titlebar" data-tauri-drag-region>
+      <div class="titlebar-controls">
+        <button type="button" class="win-btn" onclick={winMinimize} aria-label="Minimize">—</button>
+        <button type="button" class="win-btn" onclick={winToggleMax} aria-label="Maximize">□</button>
+        <button type="button" class="win-btn win-close" onclick={winClose} aria-label="Close">×</button>
+      </div>
+    </div>
     <header class="aura-header">
       <div class="brand">
         <span class="logo-mark">A</span>
@@ -1018,6 +1031,21 @@ fn main() {
     overflow: hidden;
   }
 
+  .aura-titlebar {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background: var(--aura-bg, #1e1e2e);
+    -webkit-app-region: drag;
+  }
+  .titlebar-controls { display: flex; -webkit-app-region: no-drag; }
+  .win-btn {
+    width: 44px; height: 32px; border: none; background: transparent;
+    color: var(--aura-fg, #cdd6f4); cursor: pointer; font-size: 14px;
+  }
+  .win-btn:hover { background: rgba(255,255,255,0.08); }
+  .win-close:hover { background: #e81123; color: #fff; }
   .aura-header {
     height: 42px;
     background: var(--aura-surface);
