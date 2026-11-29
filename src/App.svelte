@@ -194,6 +194,7 @@ fn main() {
       }
     } catch (e) {
       console.warn('Update check failed:', e);
+      showToast('warning', `Update check failed: ${e}`);
     }
 
     showToast('info', 'Aura MD ready. Press Ctrl+P for Command Palette or Ctrl+T for New Tab.');
