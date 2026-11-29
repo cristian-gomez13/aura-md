@@ -1,11 +1,11 @@
-{
-  "version": "0.1.3",
-  "notes": "Update 0.1.3",
-  "pub_date": "2026-11-29T00:00:00Z",
-  "platforms": {
-    "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTR2ZwMVM2Wld0dnFSbGlnelIwRWUvQTMzZmJvT0xDd0QyNjdCUUQ0UzRTUUxxS0xrRC9OMkQzQlpGVnFXeEtva0RJQXVGeEVqU1lmSm5VcXluMGdySno1K3JqbWc0L1FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTI5MDUxCWZpbGU6QXVyYSBNRF8wLjEuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjMKQ0Rwc3Yrb21UZ0g1a2E1cmtuMGczY1A2OUwrekNFWFhiem1hTTM1SmIxUGVlOEZ3dW5xak0zeHArSHFTSUxZY0pyQ2xzMndMYk5hZXdERXRkKzBlQlE9PQo=",
-      "url": "https://github.com/cristian-gomez13/aura-md/releases/download/v0.1.3/Aura%20MD_0.1.3_x64-setup.exe"
-    }
-  }
+﻿{
+    "platforms":  {
+                      "windows-x86_64":  {
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTR2ZwMVM2Wld0dm5ZTi9XVTd1dEJKNU8wWEY1d0dMQ1Q3bU5nNVVwWk96cS9kZ2hQMGswT21lYUpSUzIxcGo5bUlPOVRtWEdQaHlpb2tvYUk5cFB5R3haYWVsYlUwencwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTI5ODI4CWZpbGU6QXVyYSBNRF8wLjEuNF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjQKOVpOTUw0eXZHSmsxcWlMMXZKSHpwd3pyNlcrTVRoZ1pHNDFDZmcrbGM2TzBUUkhFMWJHMTdtYUw1VTMralFMZi9VMFNFWFZPYXR6ejJMcExZekovQnc9PQo=",
+                                             "url":  "https://github.com/cristian-gomez13/aura-md/releases/download/v0.1.4/Aura%20MD_0.1.4_x64-setup.exe"
+                                         }
+                  },
+    "pub_date":  "2026-11-29T00:23:50Z",
+    "version":  "0.1.4",
+    "notes":  "Update 0.1.4"
 }
