@@ -421,7 +421,7 @@
                 <img class="logo-mark" src="/logo.svg" alt="" width="32" height="32" />
                 <div class="hero-text">
                   <h3>Aura MD</h3>
-                  <span class="version">Version 0.1.6 • Desktop Edition</span>
+                  <span class="version">Version 0.1.8 • Desktop Edition</span>
                 </div>
               </div>
 
@@ -451,6 +451,8 @@
               <div class="changelog">
                 <h4>Version History</h4>
                 <ul>
+                  <li><strong>0.1.8</strong> - Version description updated.</li>
+                  <li><strong>0.1.7</strong> - Updates fixed.</li>
                   <li><strong>0.1.6</strong> - Enlarged window buttons.</li>
                   <li><strong>0.1.4</strong> - Window icons; updater endpoint fix.</li>
                   <li><strong>0.1.3</strong> - Smoother window controls; visible update errors.</li>

@@ -1,6 +1,6 @@
 [package]
 name = "aura-md"
-version = "0.1.7"
+version = "0.1.8"
 description = "Aura MD - The Crème de la Crème of Markdown Editors"
 edition = "2021"
 
