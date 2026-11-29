@@ -198,7 +198,8 @@ th, td { border: 1px solid #cbd5e1; padding: 0.5rem; }
     zip.write_all(content_opf.as_bytes())
         .map_err(|e| format!("Zip write error: {}", e))?;
 
-    zip.finish().map_err(|e| format!("Zip finish error: {}", e))?;
+    zip.finish()
+        .map_err(|e| format!("Zip finish error: {}", e))?;
 
     Ok(out_file_path)
 }

@@ -69,7 +69,10 @@ fn main() {
     let title = "Aura Architecture Spec";
 
     // 1. HTML export
-    let html_path = temp_dir.join("test_aura.html").to_string_lossy().to_string();
+    let html_path = temp_dir
+        .join("test_aura.html")
+        .to_string_lossy()
+        .to_string();
     let res_html = export_document(
         sample_md.to_string(),
         "html".to_string(),
@@ -100,7 +103,10 @@ fn main() {
     assert!(std::fs::metadata(&pdf_path).unwrap().len() > 100);
 
     // 3. DOCX export
-    let docx_path = temp_dir.join("test_aura.docx").to_string_lossy().to_string();
+    let docx_path = temp_dir
+        .join("test_aura.docx")
+        .to_string_lossy()
+        .to_string();
     let res_docx = export_document(
         sample_md.to_string(),
         "docx".to_string(),
@@ -115,7 +121,10 @@ fn main() {
     assert!(std::fs::metadata(&docx_path).unwrap().len() > 100);
 
     // 4. EPUB export
-    let epub_path = temp_dir.join("test_aura.epub").to_string_lossy().to_string();
+    let epub_path = temp_dir
+        .join("test_aura.epub")
+        .to_string_lossy()
+        .to_string();
     let res_epub = export_document(
         sample_md.to_string(),
         "epub".to_string(),
@@ -130,7 +139,10 @@ fn main() {
     assert!(std::fs::metadata(&epub_path).unwrap().len() > 100);
 
     // 5. Slides export
-    let slides_path = temp_dir.join("test_aura_slides.html").to_string_lossy().to_string();
+    let slides_path = temp_dir
+        .join("test_aura_slides.html")
+        .to_string_lossy()
+        .to_string();
     let res_slides = export_document(
         sample_md.to_string(),
         "slides".to_string(),

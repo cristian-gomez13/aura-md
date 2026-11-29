@@ -1,6 +1,6 @@
 [package]
 name = "aura-md"
-version = "0.1.0"
+version = "0.1.7"
 description = "Aura MD - The Crème de la Crème of Markdown Editors"
 edition = "2021"
 
@@ -21,6 +21,10 @@ rfd = "0.15"
 zip = { version = "2.2", default-features = false, features = ["deflate"] }
 printpdf = "0.7"
 tokio = { version = "1", features = ["rt", "sync"] }
+tauri-plugin-process = "2"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-updater = "2"

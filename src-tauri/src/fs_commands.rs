@@ -72,8 +72,8 @@ pub fn list_directory(path: String) -> Result<Vec<FileEntry>, String> {
         return Err(format!("Path is not a directory: {}", path));
     }
 
-    let entries = fs::read_dir(dir)
-        .map_err(|e| format!("Failed to read directory '{}': {}", path, e))?;
+    let entries =
+        fs::read_dir(dir).map_err(|e| format!("Failed to read directory '{}': {}", path, e))?;
 
     let mut result = Vec::new();
     for entry in entries {
@@ -92,10 +92,14 @@ pub fn list_directory(path: String) -> Result<Vec<FileEntry>, String> {
             let extension = if is_dir {
                 None
             } else {
-                entry_path.extension().map(|s| s.to_string_lossy().to_string())
+                entry_path
+                    .extension()
+                    .map(|s| s.to_string_lossy().to_string())
             };
             let modified = metadata.and_then(|m| m.modified().ok()).and_then(|t| {
-                t.duration_since(std::time::UNIX_EPOCH).ok().map(|d| d.as_millis() as u64)
+                t.duration_since(std::time::UNIX_EPOCH)
+                    .ok()
+                    .map(|d| d.as_millis() as u64)
             });
 
             result.push(FileEntry {
@@ -109,12 +113,10 @@ pub fn list_directory(path: String) -> Result<Vec<FileEntry>, String> {
         }
     }
 
-    result.sort_by(|a, b| {
-        match (a.is_dir, b.is_dir) {
-            (true, false) => std::cmp::Ordering::Less,
-            (false, true) => std::cmp::Ordering::Greater,
-            _ => a.name.to_lowercase().cmp(&b.name.to_lowercase()),
-        }
+    result.sort_by(|a, b| match (a.is_dir, b.is_dir) {
+        (true, false) => std::cmp::Ordering::Less,
+        (false, true) => std::cmp::Ordering::Greater,
+        _ => a.name.to_lowercase().cmp(&b.name.to_lowercase()),
     });
 
     Ok(result)
@@ -125,24 +127,23 @@ pub async fn browse_dialog(kind: String) -> Result<Option<String>, String> {
     let res = tokio::task::spawn_blocking(move || {
         let dialog = rfd::FileDialog::new();
         match kind.to_lowercase().as_str() {
-            "directory" | "dir" | "folder" => {
-                dialog.pick_folder().map(|p| p.to_string_lossy().to_string())
-            }
-            "save" | "save_file" => {
-                dialog
-                    .add_filter("Markdown Document (*.md)", &["md", "markdown"])
-                    .add_filter("Text File (*.txt)", &["txt"])
-                    .add_filter("All Files (*.*)", &["*"])
-                    .save_file()
-                    .map(|p| p.to_string_lossy().to_string())
-            }
-            _ => {
-                dialog
-                    .add_filter("Markdown Document (*.md, *.markdown)", &["md", "markdown", "txt"])
-                    .add_filter("All Files (*.*)", &["*"])
-                    .pick_file()
-                    .map(|p| p.to_string_lossy().to_string())
-            }
+            "directory" | "dir" | "folder" => dialog
+                .pick_folder()
+                .map(|p| p.to_string_lossy().to_string()),
+            "save" | "save_file" => dialog
+                .add_filter("Markdown Document (*.md)", &["md", "markdown"])
+                .add_filter("Text File (*.txt)", &["txt"])
+                .add_filter("All Files (*.*)", &["*"])
+                .save_file()
+                .map(|p| p.to_string_lossy().to_string()),
+            _ => dialog
+                .add_filter(
+                    "Markdown Document (*.md, *.markdown)",
+                    &["md", "markdown", "txt"],
+                )
+                .add_filter("All Files (*.*)", &["*"])
+                .pick_file()
+                .map(|p| p.to_string_lossy().to_string()),
         }
     })
     .await

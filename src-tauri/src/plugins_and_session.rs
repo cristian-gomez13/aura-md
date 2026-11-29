@@ -115,8 +115,8 @@ pub fn list_installed_plugins() -> Result<Vec<PluginManifest>, String> {
         return Ok(Vec::new());
     }
 
-    let entries = fs::read_dir(&plugins_dir)
-        .map_err(|e| format!("Failed to read plugins dir: {}", e))?;
+    let entries =
+        fs::read_dir(&plugins_dir).map_err(|e| format!("Failed to read plugins dir: {}", e))?;
 
     let mut plugins = Vec::new();
     for entry in entries {
@@ -180,8 +180,8 @@ pub fn list_installed_themes() -> Result<Vec<CustomTheme>, String> {
         return Ok(Vec::new());
     }
 
-    let entries = fs::read_dir(&themes_dir)
-        .map_err(|e| format!("Failed to read themes dir: {}", e))?;
+    let entries =
+        fs::read_dir(&themes_dir).map_err(|e| format!("Failed to read themes dir: {}", e))?;
 
     let mut themes = Vec::new();
     for entry in entries {
@@ -379,7 +379,10 @@ pub fn install_template(kind: String, id: String) -> Result<String, String> {
                 description: item.description.clone(),
                 author: item.author.clone(),
                 enabled: true,
-                entry_script: Some(format!("// Plugin entry for {}\nconsole.log('Plugin {} initialized');", item.name, item.id)),
+                entry_script: Some(format!(
+                    "// Plugin entry for {}\nconsole.log('Plugin {} initialized');",
+                    item.name, item.id
+                )),
                 settings_schema: item.default_config,
                 created_at: Some(
                     std::time::SystemTime::now()
@@ -390,7 +393,10 @@ pub fn install_template(kind: String, id: String) -> Result<String, String> {
             };
 
             save_installed_plugin(manifest)?;
-            Ok(format!("Successfully installed plugin template: {}", item.name))
+            Ok(format!(
+                "Successfully installed plugin template: {}",
+                item.name
+            ))
         }
         "theme" => {
             let item = catalog
@@ -400,7 +406,8 @@ pub fn install_template(kind: String, id: String) -> Result<String, String> {
                 .ok_or_else(|| format!("Theme template '{}' not found in catalog", id))?;
 
             let css_vars = item.preview_css.unwrap_or_else(|| {
-                ":root { --aura-bg: #1e1e2e; --aura-fg: #cdd6f4; --aura-accent: #89b4fa; }".to_string()
+                ":root { --aura-bg: #1e1e2e; --aura-fg: #cdd6f4; --aura-accent: #89b4fa; }"
+                    .to_string()
             });
 
             let theme = CustomTheme {
@@ -419,7 +426,10 @@ pub fn install_template(kind: String, id: String) -> Result<String, String> {
             };
 
             save_installed_theme(theme)?;
-            Ok(format!("Successfully installed theme template: {}", item.name))
+            Ok(format!(
+                "Successfully installed theme template: {}",
+                item.name
+            ))
         }
         unknown => Err(format!(
             "Unsupported template kind: '{}'. Must be 'plugin' or 'theme'",

@@ -134,8 +134,7 @@ pub fn export_pdf(
             for word in words {
                 if current_line.len() + word.len() + 1 > 75 {
                     if current_y <= bottom_margin {
-                        let (new_page, new_layer) =
-                            doc.add_page(Mm(210.0), Mm(297.0), "Layer 1");
+                        let (new_page, new_layer) = doc.add_page(Mm(210.0), Mm(297.0), "Layer 1");
                         current_layer = doc.get_page(new_page).get_layer(new_layer);
                         current_y = 270.0;
                     }

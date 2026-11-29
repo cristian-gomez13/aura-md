@@ -217,7 +217,8 @@ pub fn export_docx(
     zip.write_all(doc_xml.as_bytes())
         .map_err(|e| format!("Zip write error: {}", e))?;
 
-    zip.finish().map_err(|e| format!("Zip finish error: {}", e))?;
+    zip.finish()
+        .map_err(|e| format!("Zip finish error: {}", e))?;
 
     Ok(out_file_path)
 }

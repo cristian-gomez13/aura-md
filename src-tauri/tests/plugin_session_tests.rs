@@ -2,7 +2,13 @@ use aura_md_lib::plugins_and_session::*;
 
 #[tokio::test]
 async fn test_plugins_crud() {
-    let test_id = format!("test-plugin-{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis());
+    let test_id = format!(
+        "test-plugin-{}",
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_millis()
+    );
     let manifest = PluginManifest {
         id: test_id.clone(),
         name: "Test Word Counter".to_string(),
@@ -27,7 +33,13 @@ async fn test_plugins_crud() {
 
 #[tokio::test]
 async fn test_themes_crud() {
-    let test_id = format!("test-theme-{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis());
+    let test_id = format!(
+        "test-theme-{}",
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_millis()
+    );
     let theme = CustomTheme {
         id: test_id.clone(),
         name: "Midnight Purple".to_string(),
@@ -51,8 +63,14 @@ async fn test_themes_crud() {
 #[tokio::test]
 async fn test_template_catalog_and_installation() {
     let catalog = get_template_catalog().expect("Failed to get template catalog");
-    assert!(!catalog.plugins.is_empty(), "Catalog should have curated plugins");
-    assert!(!catalog.themes.is_empty(), "Catalog should have curated themes");
+    assert!(
+        !catalog.plugins.is_empty(),
+        "Catalog should have curated plugins"
+    );
+    assert!(
+        !catalog.themes.is_empty(),
+        "Catalog should have curated themes"
+    );
 
     assert!(catalog.plugins.iter().any(|p| p.id == "word-count-goal"));
     assert!(catalog.themes.iter().any(|t| t.id == "dracula"));
