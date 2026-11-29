@@ -1071,7 +1071,6 @@ fn main() {
   }
   .win-btn img { width: 28px; height: 28px; }
   .win-btn:active { transform: scale(0.92); }
-  }
   .win-btn img { width: 28px; height: 28px; display: block; pointer-events: none; }
   .win-btn:active { transform: scale(0.92); }
   .win-btn:hover { background: rgba(255,255,255,0.08); }
