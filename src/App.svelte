@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+import { check } from '@tauri-apps/plugin-updater';
   import { getCurrentWindow } from '@tauri-apps/api/window';
   import Icons from './lib/Icons.svelte';
   import Sidebar from './lib/Sidebar.svelte';
@@ -179,6 +180,22 @@ fn main() {
       }
     } catch (e) {
       console.warn('Failed to restore previous session:', e);
+    }
+
+    // Check for app updates
+    try {
+      const update = await check();
+      if (update) {
+        const ok = confirm(`Update ${update.version} available. Install now?`);
+        if (ok) {
+          await update.downloadAndInstall();
+          // relaunch
+          const { relaunch } = await import('@tauri-apps/plugin-process');
+          await relaunch();
+        }
+      }
+    } catch (e) {
+      console.warn('Update check failed:', e);
     }
 
     showToast('info', 'Aura MD ready. Press Ctrl+P for Command Palette or Ctrl+T for New Tab.');
