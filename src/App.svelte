@@ -185,13 +185,12 @@ fn main() {
     try {
       const update = await check();
       if (update) {
-        const ok = confirm(`Update ${update.version} available. Install now?`);
-        if (ok) {
-          await update.downloadAndInstall();
-          // relaunch
-          const { relaunch } = await import('@tauri-apps/plugin-process');
-          await relaunch();
-        }
+        showToast('info', `Update ${update.version} available. Installing...`);
+        await update.downloadAndInstall();
+        const { relaunch } = await import('@tauri-apps/plugin-process');
+        await relaunch();
+      } else {
+        console.log('No update available');
       }
     } catch (e) {
       console.warn('Update check failed:', e);
