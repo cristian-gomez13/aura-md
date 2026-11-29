@@ -1064,12 +1064,15 @@ fn main() {
   }
   .titlebar-controls { display: flex; -webkit-app-region: no-drag; align-items: stretch; height: 100%; }
   .win-btn {
-    width: 46px; height: 28px; border: none; border-radius: 0;
+    width: 64px; height: 40px; border: none; border-radius: 0;
     background: transparent; cursor: pointer; padding: 0;
     transition: background 0.18s ease, transform 0.12s ease;
     display: flex; align-items: center; justify-content: center;
   }
-  .win-btn img { width: 14px; height: 14px; display: block; pointer-events: none; }
+  .win-btn img { width: 28px; height: 28px; }
+  .win-btn:active { transform: scale(0.92); }
+  }
+  .win-btn img { width: 28px; height: 28px; display: block; pointer-events: none; }
   .win-btn:active { transform: scale(0.92); }
   .win-btn:hover { background: rgba(255,255,255,0.08); }
   .win-close:hover { background: #e81123; }
